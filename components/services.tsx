@@ -3,12 +3,12 @@ import { BentoGrid, BentoCard } from "@/components/magicui/bento-grid";
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 const CARDS = [
-  { name: "A website that's always current", description: "Built for you on your own domain — and kept updated by us. New photo, new price, festival offer: one WhatsApp message to Purvixa, live within 48 hours.", Icon: Globe, className: "md:col-span-2" },
-  { name: "Google, handled", description: "Your Google Business Profile and Maps listing set up properly and maintained — photos, hours, holiday timings, services — so a search finds a business that looks open and alive.", Icon: Search },
-  { name: "Reviews that build themselves", description: "A small QR standee for your counter sends happy customers straight to your Google reviews; unhappy ones reach you privately on WhatsApp first. We reply to reviews for you.", Icon: MessageCircle },
-  { name: "Social media, handled", description: "Your Instagram and social profiles set up properly and kept active — your photos become posts, offers become stories, and every profile points customers to the same place: your WhatsApp.", Icon: Share2 },
-  { name: "Sales & marketing, built in", description: "Festival offers, Google and social posts, and campaigns that turn people who found you into people who enquire and buy — planned and run for you, not left to you.", Icon: Megaphone },
-  { name: "Proof, every month", description: "One short note, in plain language: how many people saw you on Google, how many tapped call, how many opened WhatsApp, which reviews came in, and what your campaigns brought in. You always know the fee is working.", Icon: ChartNoAxesColumn, className: "md:col-span-2" },
+  { name: "A website that's always current", description: "Built on your own domain, kept updated by us. Send a photo or a price change on WhatsApp — live within 48 hours.", Icon: Globe, className: "md:col-span-2" },
+  { name: "Google, handled", description: "Your Google profile and Maps listing, set up and maintained — photos, hours, services — so you look open and alive.", Icon: Search },
+  { name: "Reviews that build themselves", description: "A QR standee at your counter turns happy customers into Google reviews. Unhappy ones reach you privately first.", Icon: MessageCircle },
+  { name: "Social media, handled", description: "Your Instagram, kept active: your photos become posts and stories, all pointing customers to your WhatsApp.", Icon: Share2 },
+  { name: "Sales & marketing, built in", description: "Festival offers and campaigns that turn people who found you into people who buy — planned and run for you.", Icon: Megaphone },
+  { name: "Proof, every month", description: "One plain note: views, calls, WhatsApp taps, reviews and campaign results. You always know the fee is working.", Icon: ChartNoAxesColumn, className: "md:col-span-2" },
 ];
 
 const SETUP = [

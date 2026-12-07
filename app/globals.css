@@ -272,7 +272,7 @@ body {
   flex: 0 0 min(320px, calc((100vw - 32px) * 0.82));
   scroll-snap-align: center;
 }
-.team-static-grid { display: none; }
+.team-static-grid { display: block; }
 .team-drift-grid { transform-origin: center top; }
 .team-drift-row { width: 100%; }
 .team-card-row {

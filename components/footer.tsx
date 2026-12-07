@@ -8,7 +8,6 @@ import { SITE } from "@/lib/config";
 const EXPLORE = [
   { label: "Presence", href: "#presence" },
   { label: "Samples", href: "#work" },
-  { label: "Plans", href: "#pricing" },
   { label: "Team", href: "/team" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -104,7 +103,7 @@ export function Footer({ homeRoute = false }: { homeRoute?: boolean }) {
               asChild
               className="mt-4 bg-brand-200 text-brand-950 hover:bg-brand-100 focus-visible:ring-brand-200"
             >
-              <Link href="/#request-form">Get My Free Sample</Link>
+              <SmoothLink href="/#request-form">Get My Free Sample</SmoothLink>
             </Button>
             <a href={`mailto:${SITE.email}`} className={`${linkClass} mt-2`}>{SITE.email}</a>
           </div>

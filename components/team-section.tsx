@@ -61,14 +61,14 @@ export function TeamSection() {
       ref={sectionRef}
       id="team"
       aria-labelledby="team-heading"
-      className="team-section scroll-mt-28 overflow-x-clip py-24"
+      className="team-section scroll-mt-28 overflow-x-clip pt-24 pb-12"
     >
       <div className="mx-auto max-w-5xl px-4">
         <BlurFade className="text-center">
           <p className="caption-3 text-brand-700">OUR TEAM</p>
           <h2 id="team-heading" className="heading-3 mt-2">The people running your Presence</h2>
           <p className="body-3 mx-auto mt-4 max-w-3xl text-stone-600">
-            A small team in Bhubaneswar, working for local businesses across India and worldwide — tech, operations, outreach, social media and finance, all in-house.
+            Bhubaneswar team across tech, operations, outreach, social media and finance, serving businesses across India and worldwide.
           </p>
         </BlurFade>
         <div className="team-cards mt-8 w-full sm:mt-10">
@@ -76,17 +76,6 @@ export function TeamSection() {
             <TeamScrollRows sectionRef={sectionRef} />
           ) : (
             <>
-              <div className="team-carousel" role="region" aria-roledescription="carousel" aria-label="Purvixa team members" tabIndex={0}>
-                <InView>
-                  <AnimatedGroup className="team-carousel-track">
-                    {TEAM_MEMBERS.map((member) => (
-                      <AnimatedGroupItem key={member.name} className="team-carousel-item">
-                        <TeamMemberCard member={member} />
-                      </AnimatedGroupItem>
-                    ))}
-                  </AnimatedGroup>
-                </InView>
-              </div>
               <div className="team-static-grid">
                 <TeamGrid showMeetLink={false} />
               </div>

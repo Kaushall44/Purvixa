@@ -6,8 +6,8 @@ export const FAQS = [
   { q: "Do I pay anything for the sample?", a: "No. The sample homepage is free. You pay only if you approve it and ask us to set up your full Presence." },
   { q: "How much time does a website take?", a: "A sample in a few days. A full website is typically live within 1–2 weeks of approval, depending on your photos and content." },
   { q: "Do I need a domain and hosting?", a: "We set both up in your name, so the website is fully yours. We will tell you the exact cost before buying anything." },
-  { q: "Where is your office?", a: "Purvixa is based in Bhubaneswar and works remotely — that is how we keep prices low. We meet on a call or WhatsApp, or at your shop if you are in Bhubaneswar. There is no office in any other city — everything outside Bhubaneswar is handled remotely, for clients across India and abroad." },
-  { q: "I am not in Bhubaneswar. Can you still make my site?", a: "Yes. The whole process is remote by design — we build for businesses in Ranchi and across India, and we take on international clients exactly the same way. Everything happens on call and WhatsApp, and the process does not change with your timezone." },
+  { q: "Where is your office?", a: "Purvixa is based in Bhubaneswar and works remotely. We meet by call or WhatsApp, or at your shop in Bhubaneswar. Outside the city, we work remotely with clients across India and abroad." },
+  { q: "I am not in Bhubaneswar. Can you still make my site?", a: "Yes. We build remotely for businesses in Ranchi, across India and internationally. Everything happens by call and WhatsApp, regardless of your timezone." },
   { q: "What do you need from me to start?", a: "Your business name, what you sell, your best photos, and your WhatsApp number. That is enough for the free sample." },
 ] as const;
 

@@ -1,9 +1,9 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 const POINTS = [
-  "A customer hears your name, Googles you — and finds no website, or an old one that no longer works. Many will not open Instagram to check you.",
-  "Orders stuck in DM: prices, menu, timings and location asked again and again, every day.",
-  "A free Wix / link-in-bio page with someone else's name in the address does not build trust.",
+  "A customer Googles your name and finds no website — or an old one that no longer works. Most won't go and check your Instagram.",
+  "The same questions in your DMs every day: prices, menu, timings, location.",
+  "A free Wix or link-in-bio page with someone else's name in the address doesn't build trust.",
 ];
 
 export function ProblemSolution() {

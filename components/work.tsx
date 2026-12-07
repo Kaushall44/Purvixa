@@ -1,10 +1,10 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 const SAMPLES = [
-  ["Nishat's Online Boutique, Ranchi", "Boutique sample: collection pieces, each with its own WhatsApp enquiry button."],
+  ["Nishat's Online Boutique, Ranchi", "Boutique sample with WhatsApp enquiry buttons."],
   ["Golden Threadz", "Boutique sample homepage."],
   ["Skivas Artistry Tattoo, Bhubaneswar", "Studio sample homepage."],
-  ["Signature 24 Productions", "Sample redesign: their old site and the new design, side by side."],
+  ["Signature 24 Productions", "Sample redesign: old and new site, side by side."],
 ];
 
 export function Work() {

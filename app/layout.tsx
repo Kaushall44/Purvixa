@@ -5,15 +5,14 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SITE_URL } from "@/lib/config";
 
-const homeTitle = "Purvixa";
-const homeDescription = "Purvixa Presence runs your website, Google profile, social media and marketing for you. Free sample homepage first — pay only after you approve it.";
+const homeTitle = "Purvixa | Websites, Google, Social Media & Marketing for Local Businesses";
+const homeDescription = "One monthly service that runs your website, Google profile, reviews, social media and marketing — so views turn into enquiries. You just send a photo on WhatsApp; we do the rest.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: homeTitle,
   description: homeDescription,
   keywords: "website for local business India, done for you website service, Google Business Profile setup, local SEO for shops, website designer Bhubaneswar, cafe website design, salon website design, clinic website design, boutique website, Google Maps listing service, social media management for local businesses, marketing for small businesses India",
-  alternates: { canonical: "/" },
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
   openGraph: { type: "website", locale: "en_IN", siteName: "Purvixa", url: SITE_URL, title: homeTitle, description: homeDescription, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Purvixa Presence — Websites & Google presence for local businesses" }] },
   twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: ["/opengraph-image"] },

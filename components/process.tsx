@@ -1,10 +1,10 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 const STEPS = [
-  { n: "01", title: "Say hello", body: "Tell us your business name and what you sell. The first conversation takes about five minutes." },
+  { n: "01", title: "Say hello", body: "Tell us your business name and what you sell." },
   { n: "02", title: "Get your free sample", body: "We build a sample homepage for your business, with your real photos and details." },
   { n: "03", title: "Approve or walk away", body: "Like it, and we set up your full Presence. Don't like it, you pay nothing." },
-  { n: "04", title: "We run it, monthly", body: "Your site goes live on your own domain, and your plan keeps it updated, reviewed and reported every month." },
+  { n: "04", title: "We run it, monthly", body: "Your site goes live on your domain. We update and report on it monthly." },
 ];
 
 export function Process() {

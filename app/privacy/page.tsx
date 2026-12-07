@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/config";
+import { Nav } from "@/components/nav";
+import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Purvixa",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const breadcrumbJsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Privacy Policy", item: `${SITE_URL}/privacy` }] };
   return (
-    <main className="mx-auto max-w-2xl px-4 py-24">
+    <><Nav homeRoute /><main id="main" className="mx-auto max-w-2xl px-4 pb-24 pt-36">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <h1 className="heading-3">Privacy policy</h1>
       <p className="caption-2 mt-2 text-stone-500">Last updated: December 2026</p>
@@ -55,6 +57,6 @@ export default function PrivacyPage() {
           </Link>
         </p>
       </div>
-    </main>
+    </main><Footer homeRoute /></>
   );
 }
