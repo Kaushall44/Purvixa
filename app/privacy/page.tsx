@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Privacy policy",
+  title: "Privacy Policy | Purvixa",
+  description: "How Purvixa collects, uses and protects the information you share through purvixa.vercel.app — what we collect, why, and your choices.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { type: "website", title: "Privacy Policy | Purvixa", description: "How Purvixa collects, uses and protects the information you share through purvixa.vercel.app — what we collect, why, and your choices.", url: "/privacy", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Privacy Policy | Purvixa", description: "How Purvixa collects, uses and protects the information you share through purvixa.vercel.app — what we collect, why, and your choices.", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
 
 export default function PrivacyPage() {
+  const breadcrumbJsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Privacy Policy", item: `${SITE_URL}/privacy` }] };
   return (
     <main className="mx-auto max-w-2xl px-4 py-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <h1 className="heading-3">Privacy policy</h1>
       <p className="caption-2 mt-2 text-stone-500">Last updated: December 2026</p>
 
@@ -36,15 +43,15 @@ export default function PrivacyPage() {
           <h2 className="title-2">Your choices</h2>
           <p className="mt-2">
             You can ask us to delete your details at any time by writing to{" "}
-            <a href="mailto:hello@purvixa.in" className="text-brand-700 underline-offset-4 hover:underline">
-              hello@purvixa.in
+            <a href="mailto:purvixa.in@gmail.com" className="text-brand-700 underline-offset-4 hover:underline">
+              purvixa.in@gmail.com
             </a>
             .
           </p>
         </section>
         <p>
           <Link href="/" className="text-brand-700 underline-offset-4 hover:underline">
-            Back to purvixa.in
+            Back to home
           </Link>
         </p>
       </div>

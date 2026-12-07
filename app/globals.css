@@ -54,7 +54,10 @@
 
 html {
   scroll-behavior: auto;
+  scroll-padding-top: 7rem;
 }
+
+section[id] { scroll-margin-top: 7rem; }
 
 body {
   background-color: var(--color-cream);
@@ -247,6 +250,58 @@ body {
 .mask-fade-x {
   mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* Team cards stay inside the section at every scroll position. */
+.team-carousel {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.team-carousel::-webkit-scrollbar { display: none; }
+.team-carousel-track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  padding-inline: 9%;
+}
+.team-carousel-item {
+  width: min(320px, calc((100vw - 32px) * 0.82));
+  flex: 0 0 min(320px, calc((100vw - 32px) * 0.82));
+  scroll-snap-align: center;
+}
+.team-static-grid { display: none; }
+.team-drift-grid { transform-origin: center top; }
+.team-drift-row { width: 100%; }
+.team-card-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .team-carousel { display: none; }
+  .team-static-grid { display: block; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .team-static-grid > div > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-carousel { display: none !important; }
+  .team-static-grid { display: block; }
+  .team-static-grid > div > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    .team-static-grid > div > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

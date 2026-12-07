@@ -1,0 +1,23 @@
+/* TEAM */
+Founder: Kaushal Raj Gupta
+Role: Founder, tech
+Location: Bhubaneswar, Odisha, India
+Contact: Instagram @purvixa.in
+
+Team: Ayan Mukherjee (Co-founder, tech), Samya Raj (Director, client outreach),
+Anirban Banerjee (HR), Raj Lakshmi (Head of Operations, tech),
+Asmit Tiwari (Head of Operations, client outreach),
+Krishna Pandey (Finance Manager)
+
+/* COMPANY */
+Name: Purvixa
+Product: Purvixa Presence — done-for-you website, Google profile, reviews,
+social media presence and sales & marketing for local businesses,
+run through WhatsApp.
+Vision: Every local business deserves to be found.
+Based in: Bhubaneswar, Odisha, India — working across India & worldwide, remotely.
+
+/* SITE */
+Last update: 2026/12/07
+Language: English
+Stack: Next.js, Vercel

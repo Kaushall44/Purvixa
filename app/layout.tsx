@@ -3,51 +3,35 @@ import type { ReactNode } from "react";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { SITE_URL } from "@/lib/config";
+
+const homeTitle = "Purvixa";
+const homeDescription = "Purvixa Presence runs your website, Google profile, social media and marketing for you. Free sample homepage first — pay only after you approve it.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://purvixa.in"),
-  title: {
-    default: "Purvixa — Websites that get local businesses found",
-    template: "%s · Purvixa",
-  },
-  description:
-    "Purvixa builds fast, affordable websites and Google Maps profiles for cafés, salons, clinics, boutiques and shops across India. Book a free 15 minute call.",
-  keywords: [
-    "website for local business India",
-    "small business website Pune",
-    "Google Business Profile setup",
-    "local SEO for shops",
-    "cafe website design",
-    "salon website design",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Purvixa",
-    title: "Purvixa — Websites that get local businesses found",
-    description:
-      "Fast, affordable websites and Google Maps visibility for cafés, salons, clinics, boutiques and shops across India.",
-    images: [{ url: "/og.svg", width: 1200, height: 630, alt: "Purvixa — websites that get local businesses found" }],
-  },
-  robots: { index: true, follow: true },
+  metadataBase: new URL(SITE_URL),
+  title: homeTitle,
+  description: homeDescription,
+  keywords: "website for local business India, done for you website service, Google Business Profile setup, local SEO for shops, website designer Bhubaneswar, cafe website design, salon website design, clinic website design, boutique website, Google Maps listing service, social media management for local businesses, marketing for small businesses India",
   alternates: { canonical: "/" },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Purvixa", url: SITE_URL, title: homeTitle, description: homeDescription, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Purvixa Presence — Websites & Google presence for local businesses" }] },
+  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: ["/opengraph-image"] },
+  robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#0a241a",
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0a241a" };
+
+const serviceJsonLd = {
+  "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${SITE_URL}/#business`, name: "Purvixa", url: SITE_URL, logo: `${SITE_URL}/icon.png`,
+  description: "Purvixa Presence — done-for-you website, Google profile, reviews, social media and marketing for local businesses, run through WhatsApp.", email: "purvixa.in@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" }, areaServed: ["India", "Worldwide"],
+  founder: { "@type": "Person", name: "Kaushal Raj Gupta" }, sameAs: ["https://www.linkedin.com/company/purvixa"],
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Purvixa Presence", itemListElement: ["Website design & care", "Google Business Profile management", "Review management"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })) },
+  // TODO: add Instagram to sameAs after @purvixa.in is confirmed claimed.
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en" className={GeistSans.variable}>
-      <body>
-        <a href="#main" className="skip-link button-sm">
-          Skip to content
-        </a>
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
+  const websiteJsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "Purvixa", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#business` } };
+  return <html lang="en-IN" className={GeistSans.variable}><head><link rel="alternate" type="text/plain" href="/llms.txt" /></head><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} /><a href="#main" className="skip-link button-sm">Skip to content</a><Providers>{children}</Providers></body></html>;
 }

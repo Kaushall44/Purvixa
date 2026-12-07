@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Terms of service",
+  title: "Terms of Service | Purvixa",
+  description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.",
+  alternates: { canonical: "/terms" },
+  openGraph: { type: "website", title: "Terms of Service | Purvixa", description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.", url: "/terms", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Terms of Service | Purvixa", description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
 
 export default function TermsPage() {
+  const breadcrumbJsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Terms of Service", item: `${SITE_URL}/terms` }] };
   return (
     <main className="mx-auto max-w-2xl px-4 py-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <h1 className="heading-3">Terms of service</h1>
       <p className="caption-2 mt-2 text-stone-500">Last updated: December 2026</p>
 
@@ -20,35 +27,34 @@ export default function TermsPage() {
         <section>
           <h2 className="title-2">Quotes and payment</h2>
           <p className="mt-2">
-            Every project has one fixed price agreed in writing before work starts. A deposit is
-            due to reserve your slot; the balance is due at launch. Prices exclude GST unless
-            stated otherwise.
+            Presence plans are quoted before you start. The one-time setup cost is quoted upfront
+            after you approve your free sample. Payment is only due after you approve the sample.
           </p>
         </section>
         <section>
           <h2 className="title-2">Ownership</h2>
           <p className="mt-2">
-            Once the final payment is cleared, you own the website files, the domain registration
-            and the Google Business Profile. We keep no rights over your brand or content.
+            Your domain and hosting are bought in your name. You own your website, domain and files,
+            and they go with you if you cancel the monthly plan.
           </p>
         </section>
         <section>
           <h2 className="title-2">Revisions and timelines</h2>
           <p className="mt-2">
-            Each package includes two rounds of revisions. Timelines depend on how quickly content
-            and feedback reach us; delays on your side shift the launch date accordingly.
+            A sample takes a few days. A full website is typically live within 1–2 weeks of
+            approval, depending on your photos and content.
           </p>
         </section>
         <section>
           <h2 className="title-2">Care plan</h2>
           <p className="mt-2">
-            The optional care plan is billed monthly and can be cancelled with 15 days notice. It
-            covers updates, backups, small content changes and uptime monitoring.
+            Essential Presence and Growth Presence are monthly plans. You can cancel anytime, and
+            your website, domain and files remain yours.
           </p>
         </section>
         <p>
           <Link href="/" className="text-brand-700 underline-offset-4 hover:underline">
-            Back to purvixa.in
+            Back to home
           </Link>
         </p>
       </div>
