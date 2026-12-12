@@ -26,19 +26,45 @@ type ArtworkProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet" |
   sizes: string;
 };
 
+const AVIF_WIDTHS = [480, 768, 1200] as const;
+const WEBP_WIDTHS = [480, 1200] as const;
+const LANDSCAPE_ARTWORKS = new Set([
+  "problem-search-rot",
+  "problem-signal-decay",
+  "problem-domain-trust",
+  "service-web-presence",
+]);
+
+function responsiveSrcSet(file: string, format: "avif" | "webp", widths: readonly number[]) {
+  return widths
+    .map((width) => `/art/optimized/responsive/${file}-${width}.${format} ${width}w`)
+    .join(", ");
+}
+
 export function Artwork({ name, sizes, decoding = "async", loading = "lazy", ...imageProps }: ArtworkProps) {
   const file = ARTWORK_FILES[name];
-  const mobile = `/art/optimized/mobile/${file}.webp`;
-  const desktop = `/art/optimized/desktop/${file}.webp`;
+  const isHero = name === "heroGlobe";
+  const webpSrcSet = responsiveSrcSet(file, "webp", isHero ? [...WEBP_WIDTHS, 1600] : WEBP_WIDTHS);
+  const landscape = LANDSCAPE_ARTWORKS.has(file);
 
   return (
-    <img
-      {...imageProps}
-      src={desktop}
-      srcSet={`${mobile} 1200w, ${desktop} 1600w`}
-      sizes={sizes}
-      decoding={decoding}
-      loading={loading}
-    />
+    <picture className="artwork-picture">
+      <source
+        type="image/avif"
+        srcSet={responsiveSrcSet(file, "avif", isHero ? [...AVIF_WIDTHS, 1600] : AVIF_WIDTHS)}
+        sizes={sizes}
+      />
+      <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+      <img
+        {...imageProps}
+        src={`/art/optimized/responsive/${file}-1200.webp`}
+        srcSet={webpSrcSet}
+        sizes={sizes}
+        width={imageProps.width ?? (landscape ? 2336 : 2048)}
+        height={imageProps.height ?? (landscape ? 1752 : 2048)}
+        decoding={decoding}
+        loading={loading}
+      />
+    </picture>
   );
 }
