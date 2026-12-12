@@ -2,7 +2,7 @@
 
 > Purvixa is a startup based in Bhubaneswar, Odisha, India. Its product is Purvixa Presence: a done-for-you online presence service for local businesses covering their website, Google Business Profile / Google Maps listing, Google reviews, social media presence, and sales & marketing, run for the owner through WhatsApp for one monthly service. Purvixa works remotely across India and worldwide. Every engagement starts with a free sample homepage; the client pays only after approving it.
 
-Base URL: https://purvixa.vercel.app/
+Base URL: https://purvixa.site/
 
 ## What is Purvixa Presence?
 
@@ -64,7 +64,7 @@ Purvixa was founded by Kaushal Raj Gupta, a web developer based in Bhubaneswar, 
 
 ## Contact
 
-- Website: https://purvixa.vercel.app/
+- Website: https://purvixa.site/
 - Instagram: @purvixa.in
-- Email: purvixa.in@gmail.com
+- Email: hello@purvixa.site
 - Location: Bhubaneswar, Odisha, India (remote-first; serving India and worldwide)

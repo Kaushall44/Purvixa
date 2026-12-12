@@ -6,10 +6,10 @@ import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Purvixa",
-  description: "How Purvixa collects, uses and protects the information you share through purvixa.vercel.app — what we collect, why, and your choices.",
-  alternates: { canonical: "/privacy" },
-  openGraph: { type: "website", title: "Privacy Policy | Purvixa", description: "How Purvixa collects, uses and protects the information you share through purvixa.vercel.app — what we collect, why, and your choices.", url: "/privacy", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: "Privacy Policy | Purvixa", description: "How Purvixa collects, uses and protects the information you share through purvixa.vercel.app — what we collect, why, and your choices.", images: ["/opengraph-image"] },
+  description: "How Purvixa collects, uses and protects the information you share through purvixa.site — what we collect, why, and your choices.",
+  alternates: { canonical: `${SITE_URL}/privacy` },
+  openGraph: { type: "website", title: "Privacy Policy | Purvixa", description: "How Purvixa collects, uses and protects the information you share through purvixa.site — what we collect, why, and your choices.", url: `${SITE_URL}/privacy`, images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Privacy Policy | Purvixa", description: "How Purvixa collects, uses and protects the information you share through purvixa.site — what we collect, why, and your choices.", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
 
@@ -45,8 +45,8 @@ export default function PrivacyPage() {
           <h2 className="title-2">Your choices</h2>
           <p className="mt-2">
             You can ask us to delete your details at any time by writing to{" "}
-            <a href="mailto:purvixa.in@gmail.com" className="text-brand-700 underline-offset-4 hover:underline">
-              purvixa.in@gmail.com
+            <a href="mailto:hello@purvixa.site" className="text-brand-700 underline-offset-4 hover:underline">
+              hello@purvixa.site
             </a>
             .
           </p>

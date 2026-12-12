@@ -7,8 +7,8 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "Terms of Service | Purvixa",
   description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.",
-  alternates: { canonical: "/terms" },
-  openGraph: { type: "website", title: "Terms of Service | Purvixa", description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.", url: "/terms", images: ["/opengraph-image"] },
+  alternates: { canonical: `${SITE_URL}/terms` },
+  openGraph: { type: "website", title: "Terms of Service | Purvixa", description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.", url: `${SITE_URL}/terms`, images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "Terms of Service | Purvixa", description: "Purvixa's terms for website and Presence services — quotes and payment, ownership of your website and domain, revisions, timelines and the monthly care plan.", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
