@@ -18,6 +18,7 @@ Vision: Every local business deserves to be found.
 Based in: Bhubaneswar, Odisha, India — working across India & worldwide, remotely.
 
 /* SITE */
+Website: https://purvixa.site
 Last update: 2026/12/07
 Language: English
 Stack: Next.js, Vercel

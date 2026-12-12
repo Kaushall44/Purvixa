@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ElasticSurface } from "@/components/elastic-link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Page Not Found | Purvixa", robots: { index: false, follow: true } };
@@ -12,9 +13,9 @@ export default function NotFound() {
       <p className="body-3 mt-4 max-w-[480px] text-stone-600">
         The link you followed does not exist anymore. Head back to the homepage and we will get you found again.
       </p>
-      <Button asChild className="mt-8">
+      <ElasticSurface className="mt-8"><Button asChild>
         <Link href="/">Back to home</Link>
-      </Button>
+      </Button></ElasticSurface>
     </main>
   );
 }

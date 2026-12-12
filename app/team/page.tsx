@@ -5,6 +5,7 @@ import { Nav } from "@/components/nav";
 import { TeamGrid } from "@/components/team-grid";
 import { Providers } from "@/components/providers";
 import { Button } from "@/components/ui/button";
+import { ElasticSurface } from "@/components/elastic-link";
 import { SITE_URL } from "@/lib/config";
 import { TEAM_MEMBERS } from "@/lib/team";
 
@@ -81,9 +82,9 @@ export default function TeamPage() {
           <div className="mx-auto max-w-5xl px-4">
             <div className="rounded-3xl bg-brand-950 px-6 py-12 text-center sm:px-12">
               <h2 id="team-cta-heading" className="heading-3 text-white">Want this team running your presence?</h2>
-              <Button asChild size="lg" className="mt-6">
+              <ElasticSurface className="mt-6"><Button asChild size="lg">
                 <Link href="/#request-form">Get your free sample</Link>
-              </Button>
+              </Button></ElasticSurface>
             </div>
           </div>
         </section>
