@@ -12,9 +12,13 @@ export function Why() {
       <div className="section-shell">
         <div className="flex flex-wrap items-end justify-between gap-5"><div><h2 id="why-heading" className="heading-2">Why businesses choose<br /><span className="editorial">Purvixa Presence.</span></h2></div></div>
         <div className="mt-12 grid gap-5 xl:grid-cols-[1.15fr_.85fr]">
-          <div className="paper-card relative overflow-hidden p-5 sm:p-8">
-            <div className="grid grid-cols-[1.1fr_.8fr_.9fr] items-end gap-3 border-b border-stone-300 pb-4 font-mono text-xs uppercase text-stone-500 sm:gap-5"><span>Decision</span><span>DIY tools</span><span>Big agency</span></div>
-            <div className="mt-2 divide-y divide-stone-200">{ROWS.map(([n, title, diy, agency, purvixa]) => <div key={n} className="grid grid-cols-[1.1fr_.8fr_.9fr] gap-3 py-5 sm:gap-5"><div className="flex gap-2 font-semibold leading-snug sm:gap-4"><span className="caption-3 mt-1 text-stone-400">{n}</span><span>{title}</span></div><span className="body-5 text-stone-600">{diy}</span><span className="body-5 text-stone-600">{agency}</span></div>)}</div>
+          <div className="paper-card relative overflow-hidden p-4 sm:p-8">
+            <div role="table" aria-label="Comparison of DIY tools and big agencies" className="why-comparison-table">
+              <div role="rowgroup">
+                <div role="row" className="why-comparison-head grid grid-cols-[1.1fr_.8fr_.9fr] items-end gap-3 border-b border-stone-300 pb-4 font-mono text-xs uppercase text-stone-500 sm:gap-5"><span role="columnheader">Decision</span><span role="columnheader">DIY tools</span><span role="columnheader">Big agency</span></div>
+              </div>
+              <div role="rowgroup" className="mt-2 divide-y divide-stone-200">{ROWS.map(([n, title, diy, agency]) => <div role="row" key={n} className="why-comparison-row grid grid-cols-[1.1fr_.8fr_.9fr] gap-3 py-5 sm:gap-5"><div role="rowheader" className="flex gap-2 font-semibold leading-snug sm:gap-4"><span className="caption-3 mt-1 text-stone-400">{n}</span><span>{title}</span></div><span role="cell" data-label="DIY tools" className="why-comparison-value body-5 text-stone-600">{diy}</span><span role="cell" data-label="Big agency" className="why-comparison-value body-5 text-stone-600">{agency}</span></div>)}</div>
+            </div>
           </div>
           <div className="paper-card relative overflow-hidden border-brand-300/60 bg-[#fffefa] p-6 sm:p-8">
             <div aria-hidden="true" className="accent-bar" />

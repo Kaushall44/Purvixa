@@ -14,7 +14,9 @@ export function ScrollReveals() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((element) => !element.dataset.scrollRevealed);
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(
+      (element) => !element.dataset.scrollRevealed && !element.closest(".team-roster"),
+    );
     const pending = new Set(targets);
     const animations: Array<{ stop: () => void }> = [];
     if (!targets.length) return;
