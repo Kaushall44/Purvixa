@@ -1,21 +1,44 @@
-import { ArrowDown } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { BorderBeam } from "@/components/magicui/border-beam";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { SmoothLink } from "@/components/smooth-link";
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pb-20 pt-44 sm:pt-48">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[-320px] h-[560px] w-[820px] max-w-none -translate-x-1/2 rounded-full opacity-60 [background:radial-gradient(closest-side,var(--color-brand-200),transparent)]" />
-      <div className="relative mx-auto max-w-3xl px-4 text-center">
-        <Badge className="mx-auto">Purvixa Presence · for local businesses</Badge>
-        <h1 className="heading-1 text-hero-gradient mx-auto mt-6 max-w-[760px]">Your business, found on Google. Running itself.</h1>
-        <p className="body-2 mx-auto mt-6 max-w-[680px] text-stone-600">One monthly service that runs your website, Google profile, reviews, social media and marketing — so views turn into enquiries. You just send a photo on WhatsApp; we do the rest.</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><Button asChild size="lg"><SmoothLink href="#request-form">Get a Free Sample</SmoothLink></Button><SmoothLink href="#presence" className="button-md inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-stone-700 transition-colors duration-300 hover:bg-stone-200/70 hover:text-stone-900">See how Presence works <ArrowDown aria-hidden="true" /></SmoothLink></div>
-        <p className="caption-2 mt-6 text-stone-500">Free sample homepage first · Pay only after you approve it · No dashboards to learn · Based in Bhubaneswar, working across India &amp; worldwide</p>
+    <section id="top" className="atlas-surface relative overflow-hidden border-b border-stone-300/70">
+      <div className="section-shell relative z-10 grid min-h-[780px] items-center gap-8 pb-20 pt-32 lg:min-h-[calc(100svh-1rem)] lg:grid-cols-[1fr_1.05fr] lg:pb-24 lg:pt-28">
+        <div className="relative z-10 max-w-[760px]">
+          <p className="grid-ref mb-8">GRID REF. 01 // PURVIXA</p>
+          <span className="eyebrow">PURVIXA PRESENCE / 01</span>
+          <h1 className="heading-1 mt-7 lg:text-[clamp(3.5rem,6.5vw,7.25rem)]">Your Business.<br /><span className="editorial text-[1.04em] font-medium">Everywhere.</span></h1>
+          <div className="mt-6 h-px max-w-[620px] bg-stone-300" />
+          <p className="body-2 mt-7 max-w-[610px] text-stone-700">A complete digital presence — website, Google Business, reviews, and social media, managed for you.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <SmoothLink className="ink-button" href="#request-form">Get Your Free Sample <ArrowUpRight aria-hidden="true" className="h-5 w-5" /></SmoothLink>
+            <SmoothLink className="quiet-link" href="#process">See How It Works <ArrowDown aria-hidden="true" className="h-4 w-4" /></SmoothLink>
+          </div>
+          <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-stone-300 pt-5">
+            <span className="caption-3">BUILT FOR REAL LOCAL BUSINESSES</span>
+            <span className="caption-1 text-stone-500">Bhubaneswar · India · Worldwide</span>
+          </div>
+        </div>
+
+        <div className="hero-art relative mx-auto aspect-square w-full max-w-[700px] select-none" aria-label="Layered illustration of a globe wrapped in torn orange and lavender paper" role="img">
+          <span className="grid-ref absolute left-[4%] top-[8%] z-10">360° // GLOBAL REACH</span>
+          <span className="grid-ref absolute bottom-[8%] right-[2%] z-10">MATRIX SYSTEM // 01</span>
+          <span className="crosshair absolute left-1/2 top-[4%] z-10 text-slate-600" />
+          <span className="crosshair absolute bottom-[4%] left-1/2 z-10 text-slate-600" />
+          <div className="absolute inset-[7%] rounded-full border border-dashed border-slate-500/75" />
+          <div className="absolute inset-[13%] rounded-full border border-slate-400/50" />
+          <div className="absolute inset-[19%] rounded-full border border-slate-300/70" />
+          <span aria-hidden="true" className="halftone-shader absolute inset-[8%] opacity-70"><span className="halftone-fallback" /></span>
+          <img className="hero-art__globe absolute inset-[17%] z-[2] h-[66%] w-[66%] object-contain" src="/art/optimized/hero-globe.webp" alt="" fetchPriority="high" decoding="async" />
+          <img className="hero-art__paper hero-art__paper--orange absolute inset-[4%] z-[3] h-[92%] w-[92%] object-contain" src="/art/optimized/hero-paper-orange.webp" alt="" decoding="async" />
+          <img className="hero-art__paper hero-art__paper--lilac absolute inset-[9%] z-[4] h-[82%] w-[82%] object-contain" src="/art/optimized/hero-paper-lilac.webp" alt="" decoding="async" />
+        </div>
       </div>
-      <div className="relative mx-auto mt-16 max-w-2xl px-4"><div className="relative rounded-2xl border border-stone-200 bg-white shadow-sm"><BorderBeam duration={7} /><div className="flex items-center gap-1.5 border-b border-stone-200 px-4 py-3"><span className="h-2.5 w-2.5 rounded-full bg-stone-300" /><span className="h-2.5 w-2.5 rounded-full bg-stone-300" /><span className="h-2.5 w-2.5 rounded-full bg-stone-300" /><span className="caption-5 ml-3 rounded-md bg-stone-100 px-2 py-1 text-stone-500">purvixa.vercel.app</span></div><div className="p-5 sm:p-6"><p className="title-2">Purvixa Presence</p><div className="mt-4 rounded-xl bg-brand-950 p-6 text-left sm:p-8"><p className="heading-5 text-brand-100">Your business, ready to be found.</p><p className="body-6 mt-2 text-brand-200/80">A clear online home, kept current by Purvixa.</p><span className="button-sm mt-4 inline-block rounded-full bg-brand-500 px-3 py-2 text-white">Explore Presence</span></div></div></div></div>
+      <div className="section-shell relative z-10 flex items-center justify-between border-t border-stone-300 py-3">
+        <span className="grid-ref">SYSTEM 01 // GLOBAL PRESENCE MATRIX</span>
+        <span className="grid-ref">ONE TEAM. ALL YOUR DIGITAL TOUCHPOINTS.</span>
+      </div>
     </section>
   );
 }

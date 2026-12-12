@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { TeamGrid } from "@/components/team-grid";
+import { Providers } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { SITE_URL } from "@/lib/config";
 import { TEAM_MEMBERS } from "@/lib/team";
@@ -73,9 +74,7 @@ export default function TeamPage() {
               </p>
               <p className="body-3 mt-4 text-stone-600"><em>Every local business deserves to be found.</em></p>
             </div>
-            <div className="mt-12">
-              <TeamGrid showMeetLink={false} />
-            </div>
+            <Providers><div className="mt-12"><TeamGrid showMeetLink={false} /></div></Providers>
           </div>
         </section>
         <section aria-labelledby="team-cta-heading" className="pb-24">

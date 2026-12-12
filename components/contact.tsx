@@ -1,7 +1,27 @@
-import { Mail } from "lucide-react";
-import { ShineBorder } from "@/components/magicui/shine-border";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 
 export function Contact() {
-  return <section id="request-form" aria-labelledby="contact-heading" className="scroll-mt-28 py-12"><div className="mx-auto max-w-5xl px-4"><div className="relative overflow-hidden rounded-3xl bg-brand-950 p-6 sm:p-12"><ShineBorder shineColor="var(--color-brand-400)" duration={6} /><div className="relative grid gap-10 lg:grid-cols-2"><div><p className="caption-3 text-brand-300">GET STARTED</p><h2 id="contact-heading" className="heading-3 mt-2 text-white">Your free sample is one message away</h2><p className="body-3 mt-4 max-w-[480px] text-brand-100/80">Tell us your business name. We will build your sample homepage — free, no advance, no obligation. Presence starts with a sample.</p><p className="body-5 mt-6 text-brand-100">Based in Bhubaneswar, Odisha · Working across India &amp; worldwide</p><a href="mailto:purvixa.in@gmail.com" className="body-5 mt-3 inline-flex items-center gap-2 text-brand-100 underline-offset-4 hover:underline"><Mail aria-hidden="true" className="h-4 w-4" />purvixa.in@gmail.com</a></div><div className="rounded-2xl bg-white p-6 sm:p-8"><h3 className="title-1 text-stone-900">Send a request</h3><p className="body-6 mt-2 text-stone-600">Share a few details and we’ll reply by email.</p><div className="mt-6"><ContactForm /></div></div></div></div></div></section>;
+  return (
+    <section id="request-form" aria-labelledby="contact-heading" className="atlas-surface section-pad scroll-mt-20 overflow-hidden border-b border-stone-300/70">
+      <div className="section-shell">
+        <div className="mb-5 flex justify-between gap-4"><span className="grid-ref">GRID REF. 11 // PURVIXA</span><span className="grid-ref">SYSTEM 11 // INTAKE FORM</span></div>
+        <div className="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+        <div className="relative">
+          <span className="eyebrow eyebrow--orange">11 // GET STARTED</span>
+          <h2 id="contact-heading" className="heading-2 mt-7">Your free sample is<br /><span className="editorial">one message away.</span></h2>
+          <p className="body-2 mt-7 max-w-[550px] text-stone-700">Tell us your business name. We will build your sample homepage — free, no advance, no obligation. Presence starts with a sample.</p>
+          <a href="mailto:purvixa.in@gmail.com" className="mt-9 inline-flex min-h-11 items-center gap-3 font-mono text-sm underline underline-offset-4"><Mail aria-hidden="true" className="h-4 w-4"/>purvixa.in@gmail.com</a>
+          <p className="grid-ref mt-2">BHUBANESWAR, ODISHA · SERVING NATIONWIDE & WORLDWIDE</p>
+        </div>
+          <div className="paper-card relative overflow-hidden p-6 sm:p-9 lg:p-10">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-lilac to-orange" />
+          <div className="relative z-10"><h3 className="heading-5">Send a request</h3><p className="body-3 mt-2 text-stone-600">Share a few details and we’ll reply by email.</p><div className="mt-7"><ContactForm /></div></div>
+          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-stone-600"><span className="h-2.5 w-2.5 rounded-full bg-orange"/>Free, no advance, no obligation.</div>
+          <ArrowUpRight aria-hidden="true" className="absolute right-5 top-5 h-5 w-5 text-stone-500" />
+        </div>
+        </div>
+      </div>
+    </section>
+  );
 }
