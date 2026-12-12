@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-import { Providers } from "@/components/providers";
 import { SITE_URL } from "@/lib/config";
 
 const homeTitle = "Purvixa | Websites, Google, Social Media & Marketing for Local Businesses";
@@ -19,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0a241a" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#14213a" };
 
 const serviceJsonLd = {
   "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${SITE_URL}/#business`, name: "Purvixa", url: SITE_URL, logo: `${SITE_URL}/icon.png`,
@@ -32,5 +30,5 @@ const serviceJsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const websiteJsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "Purvixa", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#business` } };
-  return <html lang="en-IN" className={GeistSans.variable}><head><link rel="alternate" type="text/plain" href="/llms.txt" /></head><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} /><a href="#main" className="skip-link button-sm">Skip to content</a><Providers>{children}</Providers></body></html>;
+  return <html lang="en-IN"><head><link rel="alternate" type="text/plain" href="/llms.txt" /><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} /><a href="#main" className="skip-link button-sm">Skip to content</a>{children}</body></html>;
 }

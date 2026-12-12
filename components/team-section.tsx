@@ -1,135 +1,23 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type RefObject } from "react";
-import { m, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { BlurFade } from "@/components/magicui/blur-fade";
-import { AnimatedGroup, AnimatedGroupItem } from "@/components/core/animated-group";
-import { InView } from "@/components/core/in-view";
-import { TeamGrid } from "@/components/team-grid";
-import { TeamMemberCard } from "@/components/team-member-card";
 import { Button } from "@/components/ui/button";
+import { TeamMemberCard } from "@/components/team-member-card";
 import { TEAM_MEMBERS } from "@/lib/team";
 
-const TEAM_MOTION = {
-  spring: { stiffness: 120, damping: 30, mass: 0.5, restDelta: 0.001 },
-  desktopMaxShift: 56,
-  tabletMaxShift: 36,
-  edgeBuffer: 8,
-  containerWidth: 1024,
-  desktopMinWidth: 1024,
-} as const;
-
-const motionQuery = `(min-width: ${TEAM_MOTION.desktopMinWidth}px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`;
-
-function subscribeMotion(callback: () => void) {
-  if (typeof window === "undefined") return () => {};
-  const query = window.matchMedia(motionQuery);
-  query.addEventListener("change", callback);
-  window.addEventListener("resize", callback);
-  return () => {
-    query.removeEventListener("change", callback);
-    window.removeEventListener("resize", callback);
-  };
-}
-
-function getMotionSnapshot() {
-  if (typeof window === "undefined") return false;
-  const query = window.matchMedia(motionQuery);
-  const lowPower = (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4)
-    || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 2;
-  return query.matches && !lowPower;
-}
-
-function getServerMotionSnapshot() {
-  return false;
-}
-
-function useSafeTeamMotion() {
-  const eligible = useSyncExternalStore(subscribeMotion, getMotionSnapshot, getServerMotionSnapshot);
-  const reducedMotion = useReducedMotion();
-  return eligible && !reducedMotion;
-}
-
 export function TeamSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const canDrift = useSafeTeamMotion();
-
-  return (
-    <section
-      ref={sectionRef}
-      id="team"
-      aria-labelledby="team-heading"
-      className="team-section scroll-mt-28 overflow-x-clip pt-24 pb-12"
-    >
-      <div className="mx-auto max-w-5xl px-4">
-        <BlurFade className="text-center">
-          <p className="caption-3 text-brand-700">OUR TEAM</p>
-          <h2 id="team-heading" className="heading-3 mt-2">The people running your Presence</h2>
-          <p className="body-3 mx-auto mt-4 max-w-3xl text-stone-600">
-            Bhubaneswar team across tech, operations, outreach, social media and finance, serving businesses across India and worldwide.
-          </p>
-        </BlurFade>
-        <div className="team-cards mt-8 w-full sm:mt-10">
-          {canDrift ? (
-            <TeamScrollRows sectionRef={sectionRef} />
-          ) : (
-            <>
-              <div className="team-static-grid">
-                <TeamGrid showMeetLink={false} />
-              </div>
-            </>
-          )}
-        </div>
-        <div className="mt-8 text-center">
-          <Button asChild size="lg">
-            <Link href="/team">
-              Meet the whole team <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
+  const row = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState(0);
+  const scroll = (direction: number) => { row.current?.scrollBy({ left: direction * 360, behavior: "smooth" }); setPosition(Math.max(0, Math.min(TEAM_MEMBERS.length - 1, position + direction))); };
+  return <section id="team" aria-labelledby="team-heading" className="atlas-surface section-pad scroll-mt-20 overflow-hidden border-b border-stone-300/70">
+    <div className="section-shell">
+      <div className="flex flex-wrap items-end justify-between gap-6"><div><span className="eyebrow">10 // OUR TEAM</span><h2 id="team-heading" className="heading-2 mt-7">The people running<br /><span className="editorial">your Presence.</span></h2><p className="body-3 mt-4 max-w-[620px] text-stone-600">Bhubaneswar team across tech, operations, outreach, social media, and finance, serving businesses across India and worldwide.</p></div><div className="flex flex-col items-end gap-4"><p className="grid-ref">{String(position+1).padStart(2,"0")} — {String(TEAM_MEMBERS.length).padStart(2,"0")} TEAM · SCROLL FOR MORE</p><div className="flex gap-2"><button type="button" aria-label="Scroll team backward" onClick={() => scroll(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-300 bg-white hover:border-brand-950"><ArrowLeft className="h-5 w-5"/></button><button type="button" aria-label="Scroll team forward" onClick={() => scroll(1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-300 bg-white hover:border-brand-950"><ArrowRight className="h-5 w-5"/></button></div></div></div>
+      <div ref={row} onScroll={(e) => { const item=e.currentTarget.querySelector("article"); if(item) { const next=Math.max(0,Math.round(e.currentTarget.scrollLeft/(item.getBoundingClientRect().width+20))); setPosition((current) => current === next ? current : next); } }} className="team-roster mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5">
+        {TEAM_MEMBERS.map((member) => <TeamMemberCard key={member.name} member={member} className="group w-[min(82vw,340px)] shrink-0 snap-start sm:w-[340px]"/>)}
       </div>
-    </section>
-  );
-}
-
-function TeamScrollRows({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const progress = useSpring(scrollYProgress, TEAM_MOTION.spring);
-  const maxShift = Math.min(
-    TEAM_MOTION.desktopMaxShift,
-    window.innerWidth < 1280 ? TEAM_MOTION.tabletMaxShift : TEAM_MOTION.desktopMaxShift,
-    Math.max(0, (window.innerWidth - TEAM_MOTION.containerWidth) / 2 - TEAM_MOTION.edgeBuffer),
-  );
-  const rowOneX = useTransform(progress, [0, 1], [maxShift, -maxShift]);
-  const rowTwoX = useTransform(progress, [0, 1], [-maxShift, maxShift]);
-  const rowOneY = useTransform(progress, [0, 1], [8, -8]);
-  const rowTwoY = useTransform(progress, [0, 1], [-8, 8]);
-  const scale = useTransform(progress, [0, 1], [0.985, 1]);
-
-  return (
-    <InView>
-      <m.div style={{ scale }} className="team-drift-grid flex flex-col gap-6">
-        {[TEAM_MEMBERS.slice(0, 4), TEAM_MEMBERS.slice(4)].map((members, rowIndex) => (
-          <m.div
-            key={rowIndex}
-            style={{ x: rowIndex === 0 ? rowOneX : rowTwoX, y: rowIndex === 0 ? rowOneY : rowTwoY }}
-            className="team-drift-row"
-          >
-            <AnimatedGroup className="team-card-row">
-              {members.map((member) => (
-                <AnimatedGroupItem key={member.name} className="h-full min-w-0">
-                  <TeamMemberCard member={member} />
-                </AnimatedGroupItem>
-              ))}
-            </AnimatedGroup>
-          </m.div>
-        ))}
-      </m.div>
-    </InView>
-  );
+      <div className="mt-6"><Button asChild size="lg"><Link href="/team">Meet the whole team <ArrowRight aria-hidden="true"/></Link></Button></div>
+    </div>
+  </section>;
 }
