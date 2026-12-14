@@ -2,7 +2,7 @@ import { Artwork } from "@/components/artwork";
 
 export function ProblemSolution() {
   return (
-    <section aria-labelledby="problem-heading" className="atlas-surface section-pad overflow-hidden border-b border-stone-300/70">
+    <section id="problem" aria-labelledby="problem-heading" className="atlas-surface section-pad overflow-hidden border-b border-stone-300/70">
       <div className="section-shell">
         <div className="grid gap-8 xl:grid-cols-3 xl:gap-5">
         <div className="flex flex-col justify-between xl:pr-8">
@@ -30,7 +30,7 @@ export function ProblemSolution() {
           </article>
         </div>
 
-        <div className="grid gap-4 md:col-span-2 md:grid-cols-2 xl:col-span-1 xl:flex xl:min-h-[680px] xl:flex-col">
+        <div className="grid gap-4 md:grid-cols-2 xl:flex xl:min-h-[680px] xl:flex-col">
           <article className="paper-card diagnostic-card diagnostic-card--decay group relative flex min-h-[240px] flex-col overflow-hidden xl:min-h-0 xl:flex-1">
             <div className="relative z-10"><p className="text-[clamp(1.65rem,8vw,2.8rem)] leading-none font-light tracking-[-.05em]">DAY 01 → 180</p><p className="mt-2 font-semibold uppercase tracking-wide">SIGNAL DECAY</p></div>
             <div aria-hidden="true" className="signal-decay-art relative mt-auto h-36 overflow-hidden sm:h-40">

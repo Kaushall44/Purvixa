@@ -21,7 +21,7 @@ export function Work() {
   return (
     <section id="work" aria-labelledby="work-heading" className="work-section section-pad atlas-surface border-b border-stone-300/70">
       <div className="section-shell">
-        <div className="grid gap-10 lg:grid-cols-[.9fr_1.5fr] lg:gap-12 xl:gap-16">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[.9fr_1.1fr] lg:grid-cols-[.9fr_1.5fr] lg:gap-12 xl:gap-16">
         <div className="flex flex-col justify-between">
           <div><h2 id="work-heading" className="heading-2 lg:text-[clamp(2.5rem,3.8vw,4.5rem)]">See the quality <span className="editorial">before you pay<br />anything.</span></h2><p className="body-2 mt-6 max-w-[440px] text-stone-600">Each sample homepage is built free to show the design quality. Yours starts the same way.</p></div>
           <div className="mt-8 flex items-center justify-between border-t border-stone-300 pt-5 lg:mt-12 xl:mt-16">
@@ -31,12 +31,12 @@ export function Work() {
         </div>
 
         <div className="sample-track -mr-[var(--page-gutter)] xl:ml-0" aria-live="polite">
-          {Array.from({ length: 3 }, (_, stackIndex) => ({ sample: SAMPLES[(active + stackIndex) % SAMPLES.length], stackIndex })).map(({ sample, stackIndex }) => { const layer = ["active", "next", "later"][stackIndex]; return <article key={sample.name} className={`paper-card sample-card sample-card--${layer} relative overflow-hidden p-5`}>
+          {Array.from({ length: 3 }, (_, stackIndex) => ({ sample: SAMPLES[(active + stackIndex) % SAMPLES.length], stackIndex })).map(({ sample, stackIndex }) => { const layer = ["active", "next", "later"][stackIndex]; return <article key={sample.name} inert={stackIndex !== 0} className={`paper-card sample-card sample-card--${layer} relative overflow-hidden p-5`}>
             <div className="sample-viewport relative">
               <span className="absolute left-4 top-4 z-10 rounded-full border border-stone-300 bg-white/85 px-3 py-1.5 text-xs font-medium"><i className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500"/>Live Sample</span>
               <span className="absolute right-4 top-4 z-10 font-mono text-lg">↗</span>
-              <Artwork name={sample.art} className="sample-illustration relative z-[1] h-full w-full object-contain" sizes="(max-width: 1023px) 80vw, (max-height: 700px) 34vh, (max-height: 900px) 40vh, 35vw" alt={`${sample.annotation} illustration for ${sample.name}`} />
-              <span className="sample-sparkle absolute right-[19%] top-[23%] z-[2] text-brand-500"><Sparkles className="h-7 w-7" /></span>
+              <Artwork name={sample.art} className="sample-illustration relative z-[1] h-full w-full object-contain" sizes="(max-width: 767px) min(86vw, 440px), (max-width: 1023px) 48vw, min(31vw, 560px)" alt={`${sample.annotation} illustration for ${sample.name}`} />
+              <span className="sample-sparkle absolute right-[26%] top-[11%] z-[2] text-brand-500"><Sparkles className="h-5 w-5 lg:h-6 lg:w-6" /></span>
               <span className="sample-note sample-note--left absolute left-[8%] top-[25%] z-[2] font-[var(--font-editorial)] text-sm italic text-brand-950">{sample.annotation}</span>
               {sample.art === "sariBoutique" && <span className="sample-note sample-note--right absolute right-[7%] top-[25%] z-[2] max-w-[34%] text-center font-[var(--font-editorial)] text-sm italic text-brand-950">WhatsApp<br />Enquiries Live</span>}
               {sample.art === "sariBoutique" && <>
