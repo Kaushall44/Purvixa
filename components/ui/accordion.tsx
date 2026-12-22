@@ -4,6 +4,7 @@ import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
 
+import { ElasticSurface } from "@/components/elastic-link";
 import { cn } from "@/lib/utils";
 
 const Accordion = AccordionPrimitive.Root;
@@ -25,17 +26,19 @@ const AccordionTrigger = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Header className="flex">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={cn(
-        "flex min-h-11 flex-1 items-center justify-between gap-4 py-4 text-left title-3 transition-colors duration-300 hover:text-brand-700 [&[data-state=open]>svg]:rotate-45",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <Plus className="h-5 w-5 shrink-0 text-stone-500 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]" />
-    </AccordionPrimitive.Trigger>
+    <ElasticSurface className="w-full">
+      <AccordionPrimitive.Trigger
+        ref={ref}
+        className={cn(
+          "flex min-h-11 flex-1 items-center justify-between gap-4 py-4 text-left title-3 transition-colors duration-150 hover:text-brand-700 [&[data-state=open]>svg]:rotate-45",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        <Plus className="h-5 w-5 shrink-0 text-stone-500 transition-transform duration-150 ease-[cubic-bezier(0.32,0.72,0,1)]" />
+      </AccordionPrimitive.Trigger>
+    </ElasticSurface>
   </AccordionPrimitive.Header>
 ));
 AccordionTrigger.displayName = "AccordionTrigger";
