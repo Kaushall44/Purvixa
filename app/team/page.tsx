@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { TeamGrid } from "@/components/team-grid";
-import { Providers } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { ElasticSurface } from "@/components/elastic-link";
 import { SITE_URL } from "@/lib/config";
@@ -75,7 +74,7 @@ export default function TeamPage() {
               </p>
               <p className="body-3 mt-4 text-stone-600"><em>Every local business deserves to be found.</em></p>
             </div>
-            <Providers><div className="mt-12"><TeamGrid showMeetLink={false} /></div></Providers>
+            <div className="mt-12"><TeamGrid /></div>
           </div>
         </section>
         <section aria-labelledby="team-cta-heading" className="pb-24">
@@ -85,6 +84,7 @@ export default function TeamPage() {
               <ElasticSurface className="mt-6"><Button asChild size="lg">
                 <Link href="/#request-form">Get your free sample</Link>
               </Button></ElasticSurface>
+              <p className="mt-3 text-white">Setup and monthly fees quoted before you start.</p>
             </div>
           </div>
         </section>

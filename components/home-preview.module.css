@@ -1,0 +1,100 @@
+.page {
+  --accent: #71392b;
+  background: #fff5e9;
+  color: var(--accent);
+  font-family: var(--font-editorial);
+  overflow: hidden;
+}
+.filmProduction {
+  --accent: #fff8e8;
+  background: #171727;
+  font-family: var(--font-sans);
+}
+.goldenThreadz {
+  --accent: #fce7bf;
+  background: #204439;
+}
+.tattooStudio {
+  --accent: #1b1b1b;
+  background: #f0ede6;
+  font-family: var(--font-sans);
+}
+.masthead, .collection > p:first-child, .items {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+.masthead {
+  margin-inline: 5cqw;
+  padding-block: 2.4cqw;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.masthead strong { font-size: 4.3cqw; letter-spacing: -.05em; line-height: 1.1; }
+.masthead span {
+  font: 500 2.15cqw var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.hero {
+  display: grid;
+  align-items: center;
+  position: relative;
+  min-height: 41cqw;
+  padding: 4cqw 5cqw;
+}
+.copy { position: relative; z-index: 1; width: 55%; }
+.title { font-size: 10cqw; line-height: .95; letter-spacing: -.055em; }
+.intro { max-width: 40cqw; margin-top: 3cqw; font: 400 2.55cqw/1.4 var(--font-sans); }
+.image {
+  position: absolute;
+  right: -3%;
+  width: 54%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.sariBoutique .hero { background: radial-gradient(ellipse 28% 50% at 76% 61%, #f8d8bb 0 87%, transparent 88%); }
+.filmProduction .title, .tattooStudio .title { font-weight: 850; font-size: 8cqw; letter-spacing: -.07em; }
+.filmProduction em { color: #ff9874; }
+.tattooStudio .title { text-transform: uppercase; }
+.goldenThreadz .hero { padding-left: 52cqw; }
+.goldenThreadz .image { left: 0; width: 50%; }
+.goldenThreadz .copy { width: 100%; }
+.goldenThreadz em { color: #ffc875; }
+.collection {
+  margin-inline: 5cqw;
+  padding: 2.5cqw 0 4cqw;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.collection > p:first-child { font-size: 3.8cqw; line-height: 1.15; letter-spacing: -.04em; }
+.collection svg { width: 1em; height: 1em; }
+.items { margin-top: 2.5cqw; font: 500 2.35cqw/1.25 var(--font-sans); }
+.items button {
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 99px;
+  padding: 1.1cqw 2.2cqw;
+}
+.items button { min-height: 44px; font-size: clamp(1rem, 2cqw, 1.2rem); }
+.items button[aria-pressed=true], .items button:hover, .items button:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+.filmProduction button:is([aria-pressed=true], :hover, :focus-visible),
+.goldenThreadz button:is([aria-pressed=true], :hover, :focus-visible) { color: #151824; }
+.detail { margin-top: 1.25rem; max-width: 55ch; font: 400 clamp(1rem, 2.4cqw, 1.3rem)/1.5 var(--font-sans); }
+
+@container expanded (max-width: 639px) {
+  .masthead { padding-block: 1rem; }
+  .masthead strong { font-size: 1.32rem; }
+  .masthead span { font-size: .75rem; text-align: right; }
+  .page .hero { padding: 6cqw; gap: 1rem; }
+  .copy, .intro { width: 100%; max-width: none; }
+  .intro { font-size: 1rem; }
+  .page .title { font-size: 13cqw; }
+  .page .image { position: static; width: 70%; height: auto; margin-inline: auto; }
+  .sariBoutique .hero { background: none; }
+  .collection > p:first-child { font-size: 1.5rem; }
+  .items { flex-wrap: wrap; justify-content: flex-start; gap: .55rem; }
+  .items button { padding-inline: .9rem; }
+}

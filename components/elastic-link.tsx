@@ -1,197 +1,157 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { SmoothLink } from "@/components/smooth-link";
-import type { ComponentProps, ReactNode } from "react";
 
-type ElasticLinkProps = ComponentProps<typeof SmoothLink>;
-type OutlinePoint = { x: number; y: number; nx: number; ny: number; distance: number };
+type Point = { x: number; y: number };
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-
-function capsuleOutline(width: number, height: number): { points: OutlinePoint[]; perimeter: number } {
-  const radius = Math.min(height / 2, width / 2);
-  const points: OutlinePoint[] = [];
-  const push = (x: number, y: number, nx: number, ny: number) => points.push({ x, y, nx, ny, distance: 0 });
-  const straightSteps = 12;
-  const arcSteps = 18;
-
-  for (let i = 0; i <= straightSteps; i++) {
-    push(radius + (width - 2 * radius) * i / straightSteps, 0, 0, -1);
-  }
-  for (let i = 1; i <= arcSteps; i++) {
-    const angle = -Math.PI / 2 + Math.PI * i / arcSteps;
-    push(width - radius + radius * Math.cos(angle), radius + radius * Math.sin(angle), Math.cos(angle), Math.sin(angle));
-  }
-  for (let i = 1; i <= straightSteps; i++) {
-    push(width - radius - (width - 2 * radius) * i / straightSteps, height, 0, 1);
-  }
-  for (let i = 1; i <= arcSteps; i++) {
-    const angle = Math.PI / 2 + Math.PI * i / arcSteps;
-    push(radius + radius * Math.cos(angle), radius + radius * Math.sin(angle), Math.cos(angle), Math.sin(angle));
-  }
-
-  for (let i = 1; i < points.length; i++) {
-    points[i].distance = points[i - 1].distance + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
-  }
-  const perimeter = points[points.length - 1].distance + Math.hypot(points[0].x - points[points.length - 1].x, points[0].y - points[points.length - 1].y);
-  return { points, perimeter };
+// Sample the perimeter clockwise. Short straight runs disappear on round controls.
+function outline(width: number, height: number, radius: number) {
+  const points: Point[] = [];
+  const corners = [
+    [width - radius, radius, height - 2 * radius],
+    [width - radius, height - radius, width - 2 * radius],
+    [radius, height - radius, height - 2 * radius],
+    [radius, radius, width - 2 * radius],
+  ];
+  corners.forEach(([cx, cy, length], i) => {
+    const end = i * Math.PI / 2;
+    for (let j = 0; j < 10; j++) {
+      const a = end - (10 - j) * Math.PI / 20;
+      points.push({ x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a) });
+    }
+    for (let offset = 0; offset < length; offset += 9) {
+      points.push({
+        x: cx + radius * Math.cos(end) - offset * Math.sin(end),
+        y: cy + radius * Math.sin(end) + offset * Math.cos(end),
+      });
+    }
+  });
+  return points;
 }
 
-function polygon(points: OutlinePoint[], width: number, height: number, deformAt?: { x: number; y: number; strength: number }, perimeter = 1) {
-  let nearestIndex = 0;
-  if (deformAt) {
-    let nearestDistance = Infinity;
-    points.forEach((point, index) => {
-      const distance = Math.hypot(point.x - deformAt.x, point.y - deformAt.y);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = index;
-      }
-    });
-  }
-
-  const centerDistance = points[nearestIndex].distance;
-  const amplitude = Math.min(height * 0.28, 14) * (deformAt?.strength ?? 0);
-  const coordinates = points.map((point) => {
-    let offset = 0;
-    if (deformAt) {
-      const around = Math.abs(point.distance - centerDistance);
-      const along = Math.min(around, perimeter - around);
-      const dent = Math.exp(-(along * along) / (2 * 25 * 25));
-      const shoulderA = Math.exp(-((along - 42) ** 2) / (2 * 18 * 18));
-      const shoulderB = Math.exp(-((along + 42) ** 2) / (2 * 18 * 18));
-      offset = amplitude * (-dent + 0.24 * (shoulderA + shoulderB));
-    }
-    return `${((point.x + point.nx * offset) / width * 100).toFixed(2)}% ${((point.y + point.ny * offset) / height * 100).toFixed(2)}%`;
+function liquidPath(points: Point[], cursor: Point, push: Point, size: number) {
+  const force = Math.hypot(push.x, push.y);
+  const dx = push.x / (force || 1);
+  const dy = push.y / (force || 1);
+  const moved = points.map(({ x, y }) => {
+    const u = (x - cursor.x) / size;
+    const v = (y - cursor.y) / size;
+    // Stretch ahead of the pointer and pinch the two sides across its path.
+    const ahead = u * dx + v * dy;
+    const across = v * dx - u * dy;
+    const weight = Math.exp(-((ahead - .3) ** 2 + across ** 2) * 1.7);
+    const stretch = force * (.18 + weight);
+    const pinch = force * across * weight * 1.35;
+    return { x: x + dx * stretch + dy * pinch, y: y + dy * stretch - dx * pinch };
   });
-  return `polygon(${coordinates.join(",")})`;
+  const mid = (a: Point, b: Point) => `${(a.x + b.x) / 2} ${(a.y + b.y) / 2}`;
+  return `M${mid(moved[moved.length - 1], moved[0])}` + moved.map((p, i) =>
+    `Q${p.x} ${p.y} ${mid(p, moved[(i + 1) % moved.length])}`
+  ).join("") + "Z";
 }
 
 export function ElasticSurface({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const relaxTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const returnTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const frame = useRef<number | null>(null);
-  const pointer = useRef<{ x: number; y: number } | null>(null);
-  const centered = useRef(false);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
-    const wrapper = wrapperRef.current;
-    const link = wrapper?.querySelector<HTMLElement>("a,button");
-    if (!wrapper || !link) return;
-    const fill = getComputedStyle(link).backgroundColor;
-    link.classList.add("elastic-button");
-    link.style.setProperty("--elastic-fill", fill);
-    const initialRect = link.getBoundingClientRect();
-    if (initialRect.width && initialRect.height) {
-      const initialOutline = capsuleOutline(initialRect.width, initialRect.height);
-      link.style.setProperty("--elastic-shape", polygon(initialOutline.points, initialRect.width, initialRect.height));
-    }
+    const surface = ref.current;
+    const button = surface?.querySelector<HTMLElement>("a,button");
+    const path = surface?.querySelector<SVGPathElement>(".elastic-outline path");
+    if (!surface || !button || !path) return;
+    const media = window.matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let points: Point[] = [];
+    let previous: Point | undefined;
+    let cursor = { x: 0, y: 0 };
+    let push = { x: 0, y: 0 };
+    let target = { x: 0, y: 0 };
+    let size = 0;
+    let frame = 0;
+    let lastTime = 0;
 
-    const restoreShape = (delay: number) => {
-      if (relaxTimer.current) clearTimeout(relaxTimer.current);
-      relaxTimer.current = setTimeout(() => {
-        centered.current = false;
-        pointer.current = null;
-        link.removeAttribute("data-elastic-center");
-        link.setAttribute("data-elastic-return", "true");
-        const rect = link.getBoundingClientRect();
-        if (rect.width && rect.height) {
-          const outline = capsuleOutline(rect.width, rect.height);
-          link.style.setProperty("--elastic-shape", polygon(outline.points, rect.width, rect.height));
-        }
-        relaxTimer.current = null;
-        if (returnTimer.current) clearTimeout(returnTimer.current);
-        returnTimer.current = setTimeout(() => {
-          link.removeAttribute("data-elastic-return");
-          returnTimer.current = null;
-        }, 430);
-      }, delay);
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = undefined;
+      push = { x: 0, y: 0 };
+      target = { x: 0, y: 0 };
+      surface.removeAttribute("data-liquid");
+      surface.style.removeProperty("--liquid-ink");
     };
 
-    const renderShape = () => {
-      frame.current = null;
-      if (!pointer.current) return;
-      const rect = link.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const outline = capsuleOutline(rect.width, rect.height);
-      const localX = pointer.current.x - rect.left;
-      const localY = pointer.current.y - rect.top;
-      const nearestX = clamp(pointer.current.x, rect.left, rect.right);
-      const nearestY = clamp(pointer.current.y, rect.top, rect.bottom);
-      const distance = Math.hypot(pointer.current.x - nearestX, pointer.current.y - nearestY);
-      const strength = clamp(1 - distance / 125, 0, 1);
-      link.style.setProperty("--elastic-shape", polygon(outline.points, rect.width, rect.height, { x: localX, y: localY, strength }, outline.perimeter));
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      pointer.current = { x: event.clientX, y: event.clientY };
-      const rect = link.getBoundingClientRect();
-      const nearestX = clamp(event.clientX, rect.left, rect.right);
-      const nearestY = clamp(event.clientY, rect.top, rect.bottom);
-      const distance = Math.hypot(event.clientX - nearestX, event.clientY - nearestY);
-
-      if (distance > 125) {
-        pointer.current = null;
-        centered.current = false;
-        link.removeAttribute("data-elastic-center");
-        restoreShape(145);
+    const draw = (now: number) => {
+      const dt = Math.min(40, Math.max(1, now - lastTime));
+      lastTime = now;
+      const follow = 1 - Math.exp(-dt / 27);
+      push.x += (target.x - push.x) * follow;
+      push.y += (target.y - push.y) * follow;
+      const decay = Math.exp(-dt / 64);
+      target.x *= decay;
+      target.y *= decay;
+      if (Math.hypot(push.x, push.y) + Math.hypot(target.x, target.y) < .12) {
+        reset();
         return;
       }
-
-      if (relaxTimer.current) {
-        clearTimeout(relaxTimer.current);
-        relaxTimer.current = null;
-      }
-      if (returnTimer.current) {
-        clearTimeout(returnTimer.current);
-        returnTimer.current = null;
-        link.removeAttribute("data-elastic-return");
-      }
-      restoreShape(50);
-
-      const textRange = document.createRange();
-      textRange.selectNodeContents(link);
-      const textBounds = textRange.getBoundingClientRect();
-      const isCenter = event.clientX >= textBounds.left - 12
-        && event.clientX <= textBounds.right + 12
-        && event.clientY >= rect.top + rect.height * 0.12
-        && event.clientY <= rect.bottom - rect.height * 0.12;
-      if (isCenter && !centered.current) {
-        centered.current = true;
-        link.setAttribute("data-elastic-center", "true");
-      } else if (!isCenter && centered.current) {
-        centered.current = false;
-        link.removeAttribute("data-elastic-center");
-      } else if (isCenter && centered.current) {
-        return;
-      }
-      if (frame.current === null) frame.current = requestAnimationFrame(renderShape);
+      path.setAttribute("d", liquidPath(points, cursor, push, size));
+      surface.setAttribute("data-liquid", "");
+      frame = requestAnimationFrame(draw);
     };
 
-    const onBlur = () => restoreShape(145);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("blur", onBlur);
+    const move = (event: PointerEvent) => {
+      if (!media.matches || event.pointerType === "touch" || button.matches(":disabled")) return;
+      const box = button.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      cursor = { x: event.clientX - box.left, y: event.clientY - box.top };
+      const dx = previous ? cursor.x - previous.x : event.movementX;
+      const dy = previous ? cursor.y - previous.y : event.movementY;
+      previous = cursor;
+      const distance = Math.hypot(dx, dy);
+      if (!distance) return;
+      if (!frame) {
+        const style = getComputedStyle(button);
+        size = Math.min(box.height, box.width, 64);
+        points = outline(box.width, box.height, Math.min(box.height / 2, box.width / 2, parseFloat(style.borderRadius)));
+        surface.style.setProperty("--liquid-ink", style.color);
+        path.style.fill = style.backgroundColor;
+        path.style.stroke = style.borderTopColor;
+        path.style.strokeWidth = style.borderTopWidth;
+        lastTime = performance.now() - 16;
+        frame = requestAnimationFrame(draw);
+      }
+      const strength = size * Math.min(.26, .12 + distance * .012) / distance;
+      target = { x: dx * strength, y: dy * strength };
+    };
+
+    const leave = () => { previous = undefined; };
+    button.addEventListener("pointermove", move);
+    button.addEventListener("pointerleave", leave);
+    button.addEventListener("pointercancel", reset);
+    media.addEventListener("change", reset);
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("blur", onBlur);
-      if (relaxTimer.current) clearTimeout(relaxTimer.current);
-      if (returnTimer.current) clearTimeout(returnTimer.current);
-      if (frame.current !== null) cancelAnimationFrame(frame.current);
-      link.removeAttribute("data-elastic-center");
-      link.removeAttribute("data-elastic-return");
-      link.classList.remove("elastic-button");
-      link.style.removeProperty("--elastic-shape");
-      link.style.removeProperty("--elastic-fill");
+      button.removeEventListener("pointermove", move);
+      button.removeEventListener("pointerleave", leave);
+      button.removeEventListener("pointercancel", reset);
+      media.removeEventListener("change", reset);
+      reset();
     };
   }, []);
 
-  return <div ref={wrapperRef} className={`inline-flex ${className}`}>{children}</div>;
+  return (
+    <span ref={ref} className={`elastic-surface ${className}`}>
+      <svg className="elastic-outline" aria-hidden="true"><path /></svg>
+      {children}
+    </span>
+  );
 }
 
-export function ElasticLink({ className = "", ...props }: ElasticLinkProps) {
-  return <ElasticSurface><SmoothLink {...props} className={className}>{props.children}</SmoothLink></ElasticSurface>;
+export function ElasticLink(props: ComponentProps<typeof SmoothLink>) {
+  return <ElasticSurface><SmoothLink {...props} /></ElasticSurface>;
+}
+
+export function RoundButton({ className = "", ...props }: ComponentProps<"button">) {
+  return (
+    <ElasticSurface>
+      <button type="button" className={`round-button ${className}`} {...props} />
+    </ElasticSurface>
+  );
 }

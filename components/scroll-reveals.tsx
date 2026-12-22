@@ -1,64 +1,49 @@
 "use client";
 
-import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { animate } from "motion";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-const selector = "main h1, main h2, main article:not(.sample-card), main .paper-card:not(.sample-card), main .faq-row, main .sample-track";
-const sectionSelector = "h1, h2, article:not(.sample-card), .paper-card:not(.sample-card), .faq-row, .sample-track";
+gsap.registerPlugin(useGSAP);
 
 export function ScrollReveals() {
   const pathname = usePathname();
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(
-      (element) => !element.dataset.scrollRevealed && !element.closest(".team-roster"),
-    );
-    const pending = new Set(targets);
-    const animations: Array<{ stop: () => void }> = [];
-    if (!targets.length) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
-        const element = entry.target as HTMLElement;
-        observer.unobserve(element);
-        pending.delete(element);
-        element.classList.remove("scroll-reveal-pending");
-        element.dataset.scrollRevealed = "true";
-
-        const section = element.closest("section");
-        const orderedTargets = section
-          ? Array.from(section.querySelectorAll<HTMLElement>(sectionSelector)).filter((candidate) => targets.includes(candidate))
-          : [element];
-        const delay = Math.min(Math.max(0, orderedTargets.indexOf(element)) * 0.075, 0.48);
-        const isHeading = element.matches("h1, h2");
-        const controls = isHeading
-          ? animate(element, { opacity: [0, 1], y: [24, 0], filter: ["blur(8px)", "blur(0px)"] }, { duration: 0.78, delay, ease })
-          : animate(element, { opacity: [0, 1], y: [22, 0] }, { duration: 0.72, delay, ease });
-
-        animations.push(controls);
-        controls.then(() => {
-          element.style.removeProperty("opacity");
-          element.style.removeProperty("transform");
-          element.style.removeProperty("filter");
+  useGSAP(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", (context) => {
+      const cards = document.querySelectorAll<HTMLElement>(
+        "main .paper-card:not(.sample-card), .sample-track, .faq-row, .contact-section .paper-card"
+      );
+      const reveal = context.add("reveal", (entries: IntersectionObserverEntry[]) => {
+        const visible: Element[] = [];
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          entry.target.classList.remove("scroll-reveal-pending");
+          entry.target.setAttribute("data-revealed", "");
+          visible.push(entry.target);
+        }
+        if (!visible.length) return;
+        gsap.from(visible, {
+          opacity: 0, y: 12, duration: .42, stagger: .055,
+          ease: "power2.out", clearProps: "opacity,transform",
         });
       });
-    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+      const observer = new IntersectionObserver((entries) => reveal(entries), { threshold: .05 });
 
-    targets.forEach((element) => {
-      element.classList.add("scroll-reveal-pending");
-      observer.observe(element);
+      cards.forEach((card) => {
+        if (card.hasAttribute("data-revealed")) return;
+        card.classList.add("scroll-reveal-pending");
+        observer.observe(card);
+      });
+      return () => {
+        observer.disconnect();
+        cards.forEach((card) => card.classList.remove("scroll-reveal-pending"));
+      };
     });
-
-    return () => {
-      observer.disconnect();
-      pending.forEach((element) => element.classList.remove("scroll-reveal-pending"));
-      animations.forEach((controls) => controls.stop());
-    };
-  }, [pathname]);
-
+    return () => media.revert();
+  }, { dependencies: [pathname], revertOnUpdate: true });
   return null;
 }

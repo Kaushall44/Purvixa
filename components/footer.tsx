@@ -1,3 +1,4 @@
+import { ElasticLink } from "@/components/elastic-link";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Artwork } from "@/components/artwork";
@@ -42,7 +43,7 @@ export function Footer({ homeRoute = false, includeContactForm = false }: { home
                 <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center gap-2 text-[clamp(1.15rem,2.5vw,1.75rem)] font-semibold tracking-tight hover:text-brand-600">
                   {SITE.email}<ArrowUpRight className="size-[.9em] text-brand-600" aria-hidden="true" />
                 </a>
-                <p className="text-sm text-stone-600">Bhubaneswar, Odisha · Working worldwide</p>
+                <p className="text-base text-stone-600">Bhubaneswar, Odisha · Working worldwide</p>
                 <div className="mt-2 flex gap-5">
                   {socials.map(([label, href]) => (
                     <a key={label} href={href} className="footer-link gap-1">
@@ -51,9 +52,10 @@ export function Footer({ homeRoute = false, includeContactForm = false }: { home
                   ))}
                 </div>
               </address>
-              <SmoothLink href={resolve("#request-form")} className="ink-button mt-3 text-sm">
+              <div className="mt-4"><ElasticLink href={resolve("#request-form")} className="ink-button">
                 Get My Free Sample <ArrowUpRight className="size-4" aria-hidden="true" />
-              </SmoothLink>
+              </ElasticLink></div>
+              <p className="mt-3 text-base text-stone-600">Setup and monthly fees quoted before you start.</p>
             </div>
           </div>
         </div>
